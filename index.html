@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Abrar Ahamed — Senior .NET Developer in Dubai, UAE. 10 years building enterprise applications with C#, ASP.NET Core, Azure, and AI/RAG integration.">
+<link rel="icon" href="data:,">
+<title>Abrar Ahamed — Senior .NET Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b12; --bg2:#0b111c; --panel:#0e1624; --panel2:#111c2e;
+    --line:#1c2a42; --line-soft:#162238;
+    --text:#eef3fb; --muted:#9fb0c7; --faint:#6d7f99;
+    --accent:#2dd4bf; --accent-dim:rgba(45,212,191,.12);
+    --blue:#5ea8ff; --amber:#f5b84c; --violet:#a78bfa;
+    --radius:18px; --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16.5px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#04211c}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ---------- background texture ---------- */
+  .glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .glow::before{content:"";position:absolute;width:720px;height:720px;right:-260px;top:-320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.14),transparent 65%)}
+  .glow::after{content:"";position:absolute;width:640px;height:640px;left:-300px;top:42%;border-radius:50%;
+    background:radial-gradient(circle,rgba(94,168,255,.10),transparent 65%)}
+  .grid-bg{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(120,160,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:linear-gradient(to bottom,black 0,transparent 720px);mask-image:linear-gradient(to bottom,black 0,transparent 720px)}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(7,11,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;gap:18px;height:66px}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;min-height:44px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,var(--accent),var(--blue));color:#04141f;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.92rem}
+  .logo small{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:.62rem;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.94rem;padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--panel2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;font-size:.95rem;
+    padding:12px 20px;border-radius:12px;border:1px solid transparent;min-height:46px;transition:transform .15s,background .15s,border-color .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:#03211c}
+  .btn-primary:hover{background:#4fe3cf}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-nav{padding:9px 17px;min-height:42px}
+  .burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:1.15rem}
+  .mobile-menu{display:none;border-top:1px solid var(--line-soft);padding:10px 22px 18px;background:rgba(7,11,18,.97)}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line-soft)}
+  .mobile-menu a:last-child{border-bottom:0;color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:74px;padding-bottom:30px}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid rgba(45,212,191,.35);
+    color:#7deeda;font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:500;padding:8px 14px;border-radius:999px}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+  h1{font-family:"Sora",sans-serif;font-size:clamp(2.7rem,6.4vw,4.5rem);line-height:1.04;letter-spacing:-.025em;margin:24px 0 8px;font-weight:800}
+  h1 .role{display:block;background:linear-gradient(92deg,var(--accent) 10%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{color:var(--muted);font-size:1.13rem;max-width:560px;margin:18px 0 30px}
+  .hero-sub strong{color:var(--text)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--faint);font-size:.92rem;font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta svg{color:var(--accent);flex:none}
+
+  .code-card{background:linear-gradient(180deg,#0d1626,#0a111e);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;transform:rotate(.6deg)}
+  .code-head{display:flex;align-items:center;gap:8px;padding:13px 17px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
+  .code-head i{width:11px;height:11px;border-radius:50%}
+  .code-head .r{background:#f87171}.code-head .y{background:#fbbf24}.code-head .g{background:#34d399}
+  .code-head span{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--faint)}
+  .code-body{padding:20px 22px 24px;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.85;overflow-x:auto;white-space:pre}
+  .k{color:var(--violet)} .s{color:#7deeda} .p{color:var(--blue)} .n{color:var(--amber)} .c{color:#54677f;font-style:italic} .t{color:#e8eef8}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:56px 0 8px}
+  .stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px 20px}
+  .stat b{font-family:"Sora",sans-serif;font-size:1.9rem;font-weight:800;display:block;line-height:1.1}
+  .stat b em{font-style:normal;color:var(--accent)}
+  .stat span{color:var(--faint);font-size:.86rem;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding-top:78px;padding-bottom:8px;scroll-margin-top:80px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:.9rem;font-weight:700}
+  h2{font-family:"Sora",sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;margin:0;font-weight:800}
+  .sec-lead{color:var(--muted);max-width:680px;margin:0 0 38px;font-size:1.05rem}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+  .about-grid p{color:var(--muted);margin:0 0 18px;font-size:1.06rem}
+  .about-grid p strong{color:var(--text)}
+  .facts{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:8px 24px}
+  .fact{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:.96rem}
+  .fact:last-child{border-bottom:0}
+  .fact dt{color:var(--faint);font-weight:600;flex:none}
+  .fact dd{margin:0;font-weight:700;text-align:right}
+
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skill-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 24px;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:rgba(45,212,191,.45);transform:translateY(-3px)}
+  .skill-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:17px;background:var(--accent-dim);color:var(--accent)}
+  .skill-card:nth-child(2) .skill-icon{background:rgba(94,168,255,.13);color:var(--blue)}
+  .skill-card:nth-child(3) .skill-icon{background:rgba(167,139,250,.13);color:var(--violet)}
+  .skill-card:nth-child(4) .skill-icon{background:rgba(245,184,76,.13);color:var(--amber)}
+  .skill-card:nth-child(5) .skill-icon{background:rgba(45,212,191,.13);color:var(--accent)}
+  .skill-card:nth-child(6) .skill-icon{background:rgba(94,168,255,.13);color:var(--blue)}
+  .skill-card h3{font-family:"Sora",sans-serif;font-size:1.12rem;margin:0 0 8px}
+  .skill-card p{color:var(--muted);font-size:.94rem;margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:500;color:#c4d4ea;background:var(--panel2);
+    border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+
+  /* timeline */
+  .timeline{position:relative;margin-left:9px;padding-left:38px}
+  .timeline::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
+    background:linear-gradient(to bottom,var(--accent),var(--blue) 55%,var(--line))}
+  .job{position:relative;padding:0 0 40px}
+  .job:last-child{padding-bottom:6px}
+  .job::before{content:"";position:absolute;left:-46px;top:7px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent)}
+  .job:not(.current)::before{border-color:var(--faint)}
+  .job-when{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--accent);text-transform:uppercase}
+  .job:not(.current) .job-when{color:var(--faint)}
+  .job h3{font-family:"Sora",sans-serif;font-size:1.32rem;margin:5px 0 2px;letter-spacing:-.01em}
+  .job .org{color:var(--muted);font-weight:700}
+  .job .org .loc{color:var(--faint);font-weight:600}
+  .job p{color:var(--muted);max-width:760px;margin:10px 0 14px}
+  .now-badge{display:inline-block;vertical-align:2px;margin-left:10px;background:var(--accent);color:#03211c;
+    font-family:"JetBrains Mono",monospace;font-size:.66rem;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .svc{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:30px 28px;transition:border-color .2s}
+  .svc:hover{border-color:rgba(45,212,191,.45)}
+  .svc .num{font-family:"JetBrains Mono",monospace;color:var(--faint);font-size:.8rem;font-weight:700}
+  .svc h3{font-family:"Sora",sans-serif;font-size:1.3rem;margin:9px 0 9px;letter-spacing:-.01em}
+  .svc p{color:var(--muted);margin:0 0 18px;font-size:.98rem}
+  .svc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .svc li{display:flex;gap:11px;color:#c9d7ec;font-size:.95rem;font-weight:600;align-items:flex-start}
+  .svc li svg{color:var(--accent);flex:none;margin-top:4px}
+
+  /* awards */
+  .award-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .award{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 24px}
+  .award .medal{font-size:1.5rem;line-height:1}
+  .award h3{font-family:"Sora",sans-serif;font-size:1.06rem;margin:13px 0 5px}
+  .award p{color:var(--muted);font-size:.93rem;margin:0}
+
+  /* contact */
+  .contact-card{position:relative;overflow:hidden;background:linear-gradient(150deg,#0e2a2c,#0c1830 70%);
+    border:1px solid rgba(45,212,191,.35);border-radius:26px;padding:56px 48px;margin-bottom:76px}
+  .contact-card::after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.22),transparent 65%)}
+  .contact-card h2{font-size:clamp(2rem,5vw,3rem);max-width:620px;position:relative;z-index:1}
+  .contact-card p{color:#b9c9de;max-width:580px;margin:16px 0 30px;font-size:1.06rem;position:relative;z-index:1}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+  .contact-lines{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;position:relative;z-index:1}
+  .contact-lines a,.copy-mail{display:inline-flex;align-items:center;gap:9px;min-height:40px;color:#dbe7f7;font-weight:700;text-decoration:none;font-size:.98rem;background:none;border:0;padding:0}
+  .contact-lines a:hover,.copy-mail:hover{color:var(--accent)}
+  .contact-lines svg{color:var(--accent)}
+  .resume-note{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);color:#9fb4cf;font-size:.94rem;position:relative;z-index:1;max-width:640px}
+  .resume-note strong{color:#fff}
+  .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+    background:#123b35;color:#a7f3e8;border:1px solid rgba(45,212,191,.5);font-weight:700;font-size:.92rem;
+    padding:13px 22px;border-radius:13px;z-index:100;opacity:0;transition:transform .3s,opacity .3s;pointer-events:none;width:max-content;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  footer{border-top:1px solid var(--line-soft);padding:30px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;color:var(--faint);font-size:.9rem;font-weight:600}
+  .foot a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+  .foot a:hover{color:var(--accent)}
+  .foot-links{display:flex;gap:22px}
+
+  /* content is visible by default; reveal is only a gentle entrance */
+  .reveal{opacity:1;transform:none}
+  .reveal.pre{opacity:0;transform:translateY(18px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .code-card{transform:none;max-width:560px}
+    .skill-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .award-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .nav-links,.btn-nav{display:none}
+    .burger{display:block}
+    .hero{padding-top:46px}
+    section{padding-top:58px}
+    .svc-grid,.skill-grid{grid-template-columns:1fr}
+    .contact-card{padding:40px 26px}
+    .timeline{padding-left:30px}
+    .job::before{left:-38px}
+    .hero-ctas .btn{flex:1 1 auto}
+    .contact-actions .btn{flex:1 1 100%}
+    .code-body{font-size:.72rem;padding:17px 16px 20px;white-space:pre-wrap;overflow-wrap:anywhere}
+  }
+</style>
+</head>
+<body>
+<div class="glow"><div class="grid-bg"></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Abrar Ahamed — home">
+      <span class="logo-mark">AA</span>
+      <span>Abrar Ahamed<small>Senior .NET Developer</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-nav" href="mailto:abrarme27@gmail.com">Hire me</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="mailto:abrarme27@gmail.com">Hire me →</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="status"><span class="dot"></span> Dubai / Sharjah, UAE · Open to senior .NET roles</span>
+        <h1>Abrar Ahamed<span class="role">Senior .NET Developer</span></h1>
+        <p class="hero-sub">10 years building enterprise web applications, APIs and cloud systems with <strong>C# and ASP.NET Core</strong> — now adding <strong>Azure OpenAI, LLM and RAG</strong> features that turn business documents into answers.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Get in touch
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/abrarme27" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <button class="btn btn-ghost" id="downloadResumeTop" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            Download resume
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Dubai, UAE</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Senior Software Developer, DEWA / The DigitalX</span>
+        </div>
+      </div>
+
+      <div class="code-card" aria-hidden="true">
+        <div class="code-head"><i class="r"></i><i class="y"></i><i class="g"></i><span>AbrarAhamed.cs</span></div>
+        <div class="code-body"><span class="k">public sealed class</span> <span class="t">AbrarAhamed</span> <span class="t">: SeniorDeveloper</span>
+<span class="t">{</span>
+    <span class="k">public string</span> <span class="p">Location</span>  <span class="t">=</span> <span class="s">"Dubai / Sharjah, UAE"</span><span class="t">;</span>
+    <span class="k">public int</span>    <span class="p">Experience</span> <span class="t">=</span> <span class="n">10</span> <span class="c">// years</span>
+    <span class="k">public string</span><span class="t">[]</span> <span class="p">Stack</span> <span class="t">=</span>
+    <span class="t">{</span>
+        <span class="s">"C#"</span><span class="t">,</span> <span class="s">"ASP.NET Core"</span><span class="t">,</span>
+        <span class="s">"Azure"</span><span class="t">,</span> <span class="s">"SQL Server"</span><span class="t">,</span>
+        <span class="s">"Angular"</span><span class="t">,</span> <span class="s">"React"</span>
+    <span class="t">};</span>
+    <span class="k">public string</span> <span class="p">Focus</span> <span class="t">=</span>
+        <span class="s">"AI / RAG integration"</span><span class="t">;</span>
+<span class="t">}</span></div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>10<em>+</em></b><span>Years of development experience</span></div>
+      <div class="stat"><b>8<em> yrs</em></b><span>ASP.NET MVC / C# / SQL Server</span></div>
+      <div class="stat"><b>4</b><span>Organisations across UAE &amp; India</span></div>
+      <div class="stat"><b>2</b><span>Performance awards — DEWA &amp; TCS</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2>About me</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a <strong>Senior .NET Developer based in Dubai</strong> with a decade of experience designing and delivering enterprise applications — from HRMS platforms to large-scale systems for government and aviation clients.</p>
+        <p>Since January 2023 I've worked as a <strong>Senior Software Developer at DEWA / The DigitalX in Dubai</strong>, building on ASP.NET Core, microservices and Azure, with CI/CD through Azure DevOps. My recent focus is practical AI: integrating <strong>Azure OpenAI and RAG pipelines</strong> so teams can query their own documents and data in plain language.</p>
+        <p>Before Dubai, I worked in Sharjah and in India with <strong>TCS Chennai (for Qantas)</strong> and Canbank in Bangalore — a mix of product, banking and enterprise delivery that taught me to ship reliable software under real deadlines.</p>
+      </div>
+      <dl class="facts reveal">
+        <div class="fact"><dt>Current role</dt><dd>Senior Software Developer</dd></div>
+        <div class="fact"><dt>Employer</dt><dd>DEWA / The DigitalX, Dubai</dd></div>
+        <div class="fact"><dt>Experience</dt><dd>10 years</dd></div>
+        <div class="fact"><dt>Location</dt><dd>Dubai / Sharjah, UAE</dd></div>
+        <div class="fact"><dt>Education</dt><dd>B.Tech IT, Anna University (2016)</dd></div>
+        <div class="fact"><dt>Domain</dt><dd>HRMS / HR MIS, enterprise systems</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>Skills</h2></div>
+    <p class="sec-lead reveal">A full-stack .NET toolkit — deep on the backend and Azure, comfortable across the modern frontend, and current with applied AI.</p>
+    <div class="skill-grid">
+      <article class="skill-card reveal">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+        <h3>Backend &amp; APIs</h3>
+        <p>Enterprise services and clean, well-structured APIs built for scale and maintainability.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET Core</span><span class="chip">ASP.NET MVC</span><span class="chip">Web API</span><span class="chip">Microservices</span><span class="chip">REST</span><span class="chip">SOAP</span><span class="chip">ADO.NET</span></div>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6.5 6.5 0 0 0 5.3 12 4 4 0 0 0 6 19Z"/></svg></div>
+        <h3>Azure Cloud</h3>
+        <p>Cloud-native applications on Microsoft Azure, from serverless functions to messaging.</p>
+        <div class="chips"><span class="chip">Azure Functions</span><span class="chip">Azure SQL</span><span class="chip">Service Bus</span><span class="chip">App Services</span><span class="chip">Azure DevOps</span><span class="chip">CI/CD</span></div>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/></svg></div>
+        <h3>AI Integration</h3>
+        <p>Practical LLM features grounded in your own data — not demos, working product features.</p>
+        <div class="chips"><span class="chip">Azure OpenAI</span><span class="chip">LLM integration</span><span class="chip">RAG pipelines</span><span class="chip">Document Q&amp;A</span></div>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3>Data</h3>
+        <p>Relational design and performance work where the data layer really matters.</p>
+        <div class="chips"><span class="chip">SQL Server</span><span class="chip">Stored procedures</span><span class="chip">Triggers</span><span class="chip">Functions</span><span class="chip">Query tuning</span></div>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 21h10"/></svg></div>
+        <h3>Frontend</h3>
+        <p>Responsive, usable interfaces wired cleanly to .NET backends.</p>
+        <div class="chips"><span class="chip">Angular</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">HTML / CSS</span></div>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Mobile</h3>
+        <p>Cross-platform mobile apps sharing one codebase across iOS and Android.</p>
+        <div class="chips"><span class="chip">React Native</span><span class="chip">Web &amp; mobile apps</span><span class="chip">API integration</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Experience</h2></div>
+    <p class="sec-lead reveal">Ten years across government, aviation, banking and product teams in the UAE and India.</p>
+    <div class="timeline">
+      <article class="job current reveal">
+        <span class="job-when">Jan 2023 — Present</span>
+        <h3>Senior Software Developer<span class="now-badge">CURRENT</span></h3>
+        <div class="org">DEWA / The DigitalX <span class="loc">· Dubai, UAE</span></div>
+        <p>Building and modernising enterprise applications on ASP.NET Core and Azure — microservices, Azure Functions, Service Bus messaging and Azure SQL — with automated delivery through Azure DevOps CI/CD. Recent work adds Azure OpenAI / RAG features so internal knowledge becomes searchable in natural language.</p>
+        <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">Microservices</span><span class="chip">Azure</span><span class="chip">Azure DevOps</span><span class="chip">Azure OpenAI</span></div>
+      </article>
+      <article class="job reveal">
+        <span class="job-when">Previous role</span>
+        <h3>Software Developer</h3>
+        <div class="org">MobileNetSoft <span class="loc">· Sharjah, UAE</span></div>
+        <p>Developed web and mobile applications for UAE clients, working across the .NET stack and modern JavaScript frontends.</p>
+        <div class="chips"><span class="chip">.NET</span><span class="chip">Web apps</span><span class="chip">Mobile</span></div>
+      </article>
+      <article class="job reveal">
+        <span class="job-when">Previous role</span>
+        <h3>Software Developer</h3>
+        <div class="org">Tata Consultancy Services (TCS) <span class="loc">· Chennai, India — client: Qantas</span></div>
+        <p>Delivered enterprise application development for Qantas within TCS's large-scale delivery model, recognised with a Best Performer award.</p>
+        <div class="chips"><span class="chip">Enterprise delivery</span><span class="chip">ASP.NET</span><span class="chip">SQL Server</span></div>
+      </article>
+      <article class="job reveal">
+        <span class="job-when">Previous role</span>
+        <h3>Software Developer</h3>
+        <div class="org">Canbank <span class="loc">· Bangalore, India</span></div>
+        <p>Early-career development on banking-domain systems, building the .NET and SQL Server foundations the rest of my career stands on.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET MVC</span><span class="chip">Banking domain</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>What I build</h2></div>
+    <p class="sec-lead reveal">The work I'm hired for — as a senior developer on your team, or as focused project delivery.</p>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="num">/ 01</span>
+        <h3>AI chatbots over your documents</h3>
+        <p>RAG-powered assistants that answer from your policies, manuals and data — grounded, cited, and secure inside your Azure tenant.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Azure OpenAI + retrieval pipeline design</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Document ingestion, chunking &amp; search</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Chat UI integrated with your existing app</li>
+        </ul>
+      </article>
+      <article class="svc reveal">
+        <span class="num">/ 02</span>
+        <h3>.NET APIs &amp; microservices</h3>
+        <p>Robust backends in C# and ASP.NET Core — designed for performance, testability and the next developer who reads the code.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>REST Web APIs &amp; service architecture</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Legacy .NET Framework → .NET Core migration</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>SQL Server design &amp; performance tuning</li>
+        </ul>
+      </article>
+      <article class="svc reveal">
+        <span class="num">/ 03</span>
+        <h3>Azure cloud &amp; DevOps</h3>
+        <p>Move workloads to Azure and ship them safely — infrastructure, pipelines and monitoring set up properly from day one.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Azure Functions, Service Bus &amp; Azure SQL</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Azure DevOps CI/CD pipelines</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Cloud migration &amp; cost-aware architecture</li>
+        </ul>
+      </article>
+      <article class="svc reveal">
+        <span class="num">/ 04</span>
+        <h3>Enterprise web &amp; mobile apps</h3>
+        <p>Complete applications end to end — HRMS and business systems with Angular or React frontends and React Native mobile.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Angular / React frontends</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>React Native cross-platform mobile</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>HRMS / HR MIS domain experience</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- AWARDS / EDUCATION -->
+  <section class="wrap" aria-label="Awards and education">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Recognition &amp; education</h2></div>
+    <div class="award-grid" style="margin-bottom:8px">
+      <article class="award reveal">
+        <div class="medal" aria-hidden="true">🏅</div>
+        <h3>Certificate of Appreciation</h3>
+        <p>DEWA, Dubai — recognised for contribution as a Senior Software Developer.</p>
+      </article>
+      <article class="award reveal">
+        <div class="medal" aria-hidden="true">⭐</div>
+        <h3>Best Performer Award</h3>
+        <p>Tata Consultancy Services (TCS), Chennai — for delivery on the Qantas account.</p>
+      </article>
+      <article class="award reveal">
+        <div class="medal" aria-hidden="true">🎓</div>
+        <h3>B.Tech, Information Technology</h3>
+        <p>Anna University, 2016 — the foundation for a decade of enterprise development.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap">
+    <div class="contact-card reveal">
+      <h2>Let's build something reliable.</h2>
+      <p>I'm open to senior .NET roles in the UAE and to conversations about Azure and AI integration work. The fastest way to reach me is email or LinkedIn — I reply personally.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:abrarme27@gmail.com?subject=Opportunity%20for%20Abrar%20Ahamed%20—%20Senior%20.NET%20Developer">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/abrarme27" target="_blank" rel="noopener" style="background:rgba(255,255,255,.04)">Connect on LinkedIn ↗</a>
+        <button class="btn btn-ghost" id="downloadResume" type="button" style="background:rgba(255,255,255,.04)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+          Download resume
+        </button>
+      </div>
+      <div class="contact-lines">
+        <button class="copy-mail" id="copyEmail" type="button" title="Copy email address">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          abrarme27@gmail.com
+          <span class="mono" style="font-size:.7rem;color:#7deeda">COPY</span>
+        </button>
+        <a href="https://www.linkedin.com/in/abrarme27" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
+          linkedin.com/in/abrarme27
+        </a>
+      </div>
+      <p class="resume-note"><strong>Need my full resume?</strong> Download the summary above, or email me and I'll send the detailed PDF version right away.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Abrar Ahamed · Senior .NET Developer · Dubai, UAE</span>
+    <span class="foot-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="https://www.linkedin.com/in/abrarme27" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:abrarme27@gmail.com">Email</a>
+    </span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show')},3200);
+  }
+
+  /* mobile menu */
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');burger.textContent='☰';
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* copy email */
+  document.getElementById('copyEmail').addEventListener('click',function(){
+    var email='abrarme27@gmail.com';
+    function done(){showToast('Email copied: '+email)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done,function(){showToast(email)});
+    }else{showToast(email)}
+  });
+
+  /* downloadable resume (generated from the details on this page) */
+  var resumeText=[
+    'ABRAR AHAMED',
+    'Senior .NET Developer | Dubai / Sharjah, UAE',
+    'Email: abrarme27@gmail.com',
+    'LinkedIn: linkedin.com/in/abrarme27',
+    '',
+    'SUMMARY',
+    'Senior .NET Developer with 10 years of experience building enterprise web',
+    'applications, APIs and cloud systems with C# and ASP.NET Core. Currently a',
+    'Senior Software Developer at DEWA / The DigitalX, Dubai (since Jan 2023),',
+    'with a focus on Azure and AI/RAG integration using Azure OpenAI.',
+    '',
+    'CORE SKILLS',
+    'C#, ASP.NET Core, ASP.NET MVC, Web API, Microservices, REST, SOAP, ADO.NET',
+    'Azure Functions, Azure SQL, Service Bus, Azure DevOps CI/CD',
+    'Azure OpenAI, LLM integration, RAG pipelines',
+    'SQL Server, Stored Procedures, Triggers, Functions',
+    'Angular, React, React Native, TypeScript',
+    '',
+    'EXPERIENCE',
+    'Senior Software Developer - DEWA / The DigitalX, Dubai, UAE (Jan 2023 - Present)',
+    'Software Developer - MobileNetSoft, Sharjah, UAE',
+    'Software Developer - TCS, Chennai, India (client: Qantas)',
+    'Software Developer - Canbank, Bangalore, India',
+    '',
+    'EDUCATION',
+    'B.Tech in Information Technology, Anna University (2016)',
+    '',
+    'AWARDS',
+    'Certificate of Appreciation - DEWA',
+    'Best Performer Award - TCS'
+  ].join('\n');
+
+  function downloadResume(){
+    var blob=new Blob([resumeText],{type:'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download='Abrar-Ahamed-Resume.txt';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1500);
+    showToast('Resume downloaded. Email me for the detailed PDF version.');
+  }
+  document.getElementById('downloadResume').addEventListener('click',downloadResume);
+  document.getElementById('downloadResumeTop').addEventListener('click',downloadResume);
+
+  /* sections are visible by default — no scroll-gated hiding */
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+  /* active nav link */
+  var links=document.querySelectorAll('.nav-links a');
+  var sections=['about','skills','experience','services','contact'].map(function(id){return document.getElementById(id)});
+  if('IntersectionObserver' in window){
+    var navIo=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)});
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(function(s){if(s)navIo.observe(s)});
+  }
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
